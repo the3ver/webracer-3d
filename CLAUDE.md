@@ -8,7 +8,7 @@ Browser-Rennspiel (Three.js, Vite). Quellcode in `src/`, Einstieg `src/index.htm
 
 ## Nutzer-Weg
 Eine Funktion so prüfen, wie ein Spieler sie bedient. Headless, kein Xvfb nötig.
-1. Einmalig pro Checkout: `npm ci && npx playwright install chromium`.
+1. Einmalig pro Checkout: `npm ci && npx playwright install chromium`. Meldet Chromium fehlende Bibliotheken (`libnspr4.so` o. ä.): `sudo npx playwright install-deps chromium`.
 2. Screenshot: `npm run proof -- <url-pfad> [--click <selector>]... [--wait <ms>] [--name <datei>]`. Das Skript (`scripts/proof.js`) startet Vite selbst, öffnet die Seite in Chromium (1280x720), klickt die Selektoren der Reihe nach, wartet (Standard 1500 ms) und schreibt `proof/<name>.png` (ignoriert von Git). JS-Fehler der Seite erscheinen als `pageerror:` in der Ausgabe.
 3. Rennen starten: `npm run proof -- / --click '#btn-start' --wait 6000 --name rennen` (Countdown dauert ca. 4 s). Strecke wählen per `--click '#btn-track-canyon'` vor `#btn-start`; Selektoren stehen in `src/index.html`.
 4. Braucht der Beweis Tastatur oder Spielzustand (Gas, Position setzen über `window.game`), eine Playwright-Spec nach dem Muster `tests/capture-tracks.spec.js` schreiben, Screenshot per `page.screenshot({ path: 'proof/<name>.png' })`.
