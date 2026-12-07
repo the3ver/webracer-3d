@@ -20,7 +20,7 @@ const out = `proof/${name}.png`;
 
 const server = await createServer({
   configFile: 'vite.config.js',
-  server: { port: 0, host: '127.0.0.1' },
+  server: { host: '127.0.0.1' }, // Port 5173, belegt -> nächster freier
   logLevel: 'error',
 });
 await server.listen();
