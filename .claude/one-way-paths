@@ -1,0 +1,9 @@
+# Ein Glob pro Zeile, relativ zur Repo-Wurzel (Syntax wie .gitignore, ohne Negation).
+# Ändert ein PR einen passenden Pfad, gilt er als One-Way-Door (rules/freigabe.md).
+# @auto-deploy: Merge in den Basis-Branch deployt automatisch, jeder Merge ist One-Way.
+
+# localStorage-Schlüssel webracer_3d_leaderboard_v1 und Format der gespeicherten Bestzeiten
+src/js/storage/
+# Nicht als Glob erfasst: Die Strecken-IDs (id: 'pine-valley' usw.) in src/js/track/track-data.js
+# sind ebenfalls Leaderboard-Schlüssel. Die Datei ändert sich bei jedem Layout-Tweak, darum hier
+# nur der Hinweis: Wer eine Strecken-ID umbenennt oder löscht, stuft den PR selbst als One-Way ein.
