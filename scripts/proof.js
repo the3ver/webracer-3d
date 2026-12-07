@@ -18,7 +18,7 @@ const urlPath = positionals[0] ?? '/';
 const name = values.name ?? (urlPath.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'start');
 const out = `proof/${name}.png`;
 const waitMs = Number(values.wait);
-if (!Number.isFinite(waitMs) || waitMs < 0) {
+if (values.wait.trim() === '' || !Number.isFinite(waitMs) || waitMs < 0) {
   console.error(`--wait braucht Millisekunden >= 0, bekam: ${values.wait}`);
   process.exit(2);
 }

@@ -19,8 +19,8 @@ test('npm run proof schreibt einen PNG-Screenshot nach proof/', () => {
 });
 
 test('npm run proof bricht bei ungültigem --wait vor dem Browserstart ab', () => {
-  for (const wait of ['abc', '-5']) {
-    const r = spawnSync('node', ['scripts/proof.js', '/', `--wait=${wait}`],{ encoding: 'utf8', timeout: 10000 });
+  for (const wait of ['abc', '-5', '', ' ']) {
+    const r = spawnSync('node', ['scripts/proof.js', '/', `--wait=${wait}`], { encoding: 'utf8', timeout: 10000 });
     assert.equal(r.status, 2, `--wait ${wait}: ${r.stderr}`);
     assert.match(r.stderr, /--wait braucht Millisekunden/);
   }
